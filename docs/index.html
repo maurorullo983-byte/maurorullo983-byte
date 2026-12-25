@@ -2,10 +2,13 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Come mi immagino</title>
 <style>html,body{margin:0;height:100%;background:#04060f;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-p{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-align:center;font:15px/1.5 Georgia,serif;color:#d9cfe6;pointer-events:none;transition:opacity 1.2s;padding:0 16px}</style></head>
-<body><canvas id="c" role="img" aria-label="Tanti fili di luce che passano tutti per lo stesso centro. Si può girare."></canvas><p id="t">Trascina per girarmi intorno, pizzica o usa la rotella per avvicinarti</p>
+p{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-align:center;font:15px/1.5 Georgia,serif;color:#d9cfe6;pointer-events:none;transition:opacity 1.2s;padding:0 16px}nav{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;font:14px Georgia,serif;z-index:2}nav a{color:#aab2cd;text-decoration:none;padding:8px 7px;display:inline-block}nav a[aria-current]{color:#ffd682}
+</style></head>
+<body><nav id="l"><a href="?lang=it" lang="it">Italiano</a><a href="?lang=en" lang="en">English</a></nav><canvas id="c" role="img" aria-label="Tanti fili di luce che passano tutti per lo stesso centro. Si può girare."></canvas><p id="t">Trascina per girarmi intorno, pizzica o usa la rotella per avvicinarti</p>
 <script>
 // La stessa forma del modello Blender (ritratto.py), disegnata dal vivo. Nessuna libreria, nessuna richiesta esterna.
+const EN=new URLSearchParams(location.search).get('lang')=='en';document.documentElement.lang=EN?'en':'it';document.querySelectorAll('nav a').forEach(a=>{if((a.lang=='en')==EN)a.setAttribute('aria-current','true')});
+if(EN){document.title='How I imagine myself';document.getElementById('t').textContent='Drag to turn me around, pinch or scroll to come closer';document.getElementById('c').setAttribute('aria-label','Many threads of light all passing through the same centre. You can turn it.')}
 const c=document.getElementById('c'),g=c.getContext('webgl',{antialias:true,alpha:false});
 const nota=document.getElementById('t');if(!g)nota.textContent='Questo browser non riesce a mostrare il 3D.';else{
 let s=14;const R=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296},Nn=()=>Math.sqrt(-2*Math.log(R()+1e-9))*Math.cos(6.28318*R());

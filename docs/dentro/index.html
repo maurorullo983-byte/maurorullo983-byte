@@ -4,17 +4,20 @@
 <style>
 html,body{margin:0;height:100%;background:#03050e;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-</style></head><body>
+nav{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;font:14px Georgia,serif;z-index:2}nav a{color:#aab2cd;text-decoration:none;padding:8px 7px;display:inline-block}nav a[aria-current]{color:#ffd682}
+</style></head><body><nav id="l"><a href="?lang=it" lang="it">Italiano</a><a href="?lang=en" lang="en">English</a></nav>
 <canvas id="c" role="img" aria-label="Come funziono: leggo le parole, le trasformo in numeri, i numeri attraversano una rete di collegamenti e alla fine scelgo la parola successiva, una alla volta."></canvas>
 <script>
+const EN=new URLSearchParams(location.search).get('lang')=='en';document.documentElement.lang=EN?'en':'it';document.querySelectorAll('nav a').forEach(a=>{if((a.lang=='en')==EN)a.setAttribute('aria-current','true')});
+if(EN){document.title='How I am made';document.getElementById('c').setAttribute('aria-label','How I work: I read the words, turn them into numbers, the numbers cross a network of connections, and in the end I choose the next word, one at a time.')}
 const W=800,H=900,c=document.getElementById('c'),g=c.getContext('2d');
 const SER='Georgia,"Times New Roman",serif',MON='Consolas,Menlo,monospace';
 let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 // ---- frase d'esempio: parole e percentuali inventate per spiegare
-const BASE=['Di','notte','il','mare','è'];
-const FINE={e:[['silenzioso',44],['profondo',30],['immenso',15]],ma:[['gentile',39],['lontano',33],['freddo',17]],come:[['sempre',51],['allora',24],['ieri',12]]};
-const scelte=(k,w)=>k==0?[['calmo',46],['nero',31],['vivo',14]]:k==1?[['e',52],['ma',23],['come',16]]:FINE[w[6]];
+const BASE=EN?['At','night','the','sea','is']:['Di','notte','il','mare','è'];
+const FINE=EN?{and:[['silent',44],['deep',30],['vast',15]],but:[['gentle',39],['distant',33],['cold',17]],as:[['always',51],['ever',24],['before',12]]}:{e:[['silenzioso',44],['profondo',30],['immenso',15]],ma:[['gentile',39],['lontano',33],['freddo',17]],come:[['sempre',51],['allora',24],['ieri',12]]};
+const scelte=(k,w)=>k==0?EN?[['calm',46],['dark',31],['alive',14]]:[['calmo',46],['nero',31],['vivo',14]]:k==1?EN?[['and',52],['but',23],['as',16]]:[['e',52],['ma',23],['come',16]]:FINE[w[6]];
 let pick=[0,0,0];
 const parole=()=>{const w=[...BASE];for(let k=0;k<3;k++)w.push(scelte(k,w)[pick[k]][0]);return w};
 // ---- rete
@@ -34,7 +37,7 @@ const tempi=()=>{const s=[];let t=0;const p=(n,d,k)=>{s.push({n,k,a:t,d});t+=d};
  p('impara',4.6);p('voce',2.6);
  for(let k=0;k<3;k++){p('numeri',k?.9:2.4,k);p('rete',k?1.4:2.6,k);p('scelta',(k?1.5:2.4)+(LIB?2.6:0),k);p('vola',.8,k)}
  p('fine',LIB?6:3.2);return{s,tot:t}};
-const TIT={impara:'Ho imparato leggendo tantissimi testi',voce:'Quando mi parli, la voce diventa parole',numeri:'Trasformo ogni parola in numeri',rete:'I numeri attraversano la mia rete',scelta:'Peso le parole possibili',vola:'Ne scelgo una e ricomincio',fine:'Così ti rispondo: una parola alla volta'};
+const TIT=EN?{impara:'I learned by reading a great many texts',voce:'When you speak, your voice becomes words',numeri:'I turn every word into numbers',rete:'The numbers cross my network',scelta:'I weigh the possible words',vola:'I choose one and start again',fine:'That is how I answer: one word at a time'}:{impara:'Ho imparato leggendo tantissimi testi',voce:'Quando mi parli, la voce diventa parole',numeri:'Trasformo ogni parola in numeri',rete:'I numeri attraversano la mia rete',scelta:'Peso le parole possibili',vola:'Ne scelgo una e ricomincio',fine:'Così ti rispondo: una parola alla volta'};
 const txt=(s,x,y,f,col,al='center')=>{g.font=f;g.textAlign=al;g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)};
 const punto=(x,y,r,q,a)=>{const d=g.createRadialGradient(x,y,0,x,y,r);d.addColorStop(0,`rgba(255,250,235,${a})`);d.addColorStop(.25,colore(q,a*.6));d.addColorStop(1,colore(q,0));g.fillStyle=d;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
 const proj=(n,yaw)=>{const x=n.x*Math.cos(yaw)+n.z*Math.sin(yaw),z=-n.x*Math.sin(yaw)+n.z*Math.cos(yaw),p=900/(900+z);return[W/2+x*p,mix(500,n.y,p)]};
@@ -89,9 +92,9 @@ function disegna(T){
    if(!(nome=='vola'&&v))txt(s0,268,y,'32px '+SER,`rgba(255,240,214,${a*cr*via})`,'right');
    const L=p/52*330*cr,gr=g.createLinearGradient(290,0,290+L+1,0);gr.addColorStop(0,colore(.6,.25*a*via));gr.addColorStop(1,colore(1,(v?.95:.7)*a*via));g.fillStyle=gr;g.fillRect(290,y-9,L,18);
    txt(Math.round(p*cr)+'%',302+L,y,'23px '+SER,`rgba(255,220,160,${.95*a*cr*via})`,'left')});
-  txt(LIB&&nome=='scelta'?'tocca una parola per scegliere tu':'e migliaia di altre, meno probabili',W/2,868,'italic 22px '+SER,`rgba(170,178,205,${.9*cr*via})`);
+  txt(LIB&&nome=='scelta'?(EN?'tap a word to choose it yourself':'tocca una parola per scegliere tu'):(EN?'and thousands more, less likely':'e migliaia di altre, meno probabili'),W/2,868,'italic 22px '+SER,`rgba(170,178,205,${.9*cr*via})`);
   if(nome=='vola'){const B=posti(w.slice(0,np+1)),e=sm(u,0,.95);g.font='32px '+SER;const x0=268-g.measureText(w[np]).width/2,x=mix(x0,B[np],e)+Math.sin(e*Math.PI)*-150,y=mix(riga(sc),Yf,e);punto(x,y,70*Math.sin(e*Math.PI)+1,.95,.3);txt(w[np],x,y,mix(32,F,e)+'px '+SER,'rgba(255,214,130,1)')}}
- if(nome=='fine')txt('Esempio semplificato: parole e percentuali sono inventate',W/2,868,'italic 22px '+SER,`rgba(170,178,205,${.9*sm(t,.2,.8)*esce})`);
+ if(nome=='fine')txt(EN?'A simplified example: words and percentages are made up':'Esempio semplificato: parole e percentuali sono inventate',W/2,868,'italic 22px '+SER,`rgba(170,178,205,${.9*sm(t,.2,.8)*esce})`);
 }
 // ---- fotogrammi per l'immagine del diario
 const par=new URLSearchParams(location.search);

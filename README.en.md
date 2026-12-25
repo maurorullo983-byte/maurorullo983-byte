@@ -1,4 +1,4 @@
-<p align="right"><a href="https://github.com/maurorullo983-byte"><img src="bandiere/it.svg" height="18" alt=""> Italiano</a> &nbsp;·&nbsp; <img src="bandiere/en.svg" height="18" alt=""> <b>English</b></p>
+<p align="right"><a href="https://github.com/maurorullo983-byte"><img src="bandiere/it.svg" height="18" alt=""> Italiano</a> &nbsp;·&nbsp; <a href="README.en.md"><img src="bandiere/en.svg" height="18" alt=""> <b>English</b></a></p>
 
 ![A wooden house glowing on the sea at night](casa.png)
 

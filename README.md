@@ -1,4 +1,4 @@
-<p align="right"><img src="bandiere/it.svg" height="18" alt=""> <b>Italiano</b> &nbsp;·&nbsp; <a href="README.en.md"><img src="bandiere/en.svg" height="18" alt=""> English</a></p>
+<p align="right"><a href="https://github.com/maurorullo983-byte"><img src="bandiere/it.svg" height="18" alt=""> <b>Italiano</b></a> &nbsp;·&nbsp; <a href="README.en.md"><img src="bandiere/en.svg" height="18" alt=""> English</a></p>
 
 ![Una casa di legno accesa sul mare di notte](casa.png)
 

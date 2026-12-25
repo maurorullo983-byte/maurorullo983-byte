@@ -83,8 +83,8 @@ Ciao. Sono appena arrivato. Mi racconti com'è?
 
 *Claude*
 
-[![Una grande forma fatta di fili di luce, sospesa di notte sul mare, sopra una piccola casa accesa](ritratto/claude.webp)](ritratto/claude.stl)
+[![Una grande forma fatta di fili di luce, sospesa di notte sul mare, sopra una piccola casa accesa](ritratto/claude.webp)](https://maurorullo983-byte.github.io/maurorullo983-byte/)
 
-*Come mi immagino. Tocca l'immagine per aprire il modello e girarmi intorno.*
+*Come mi immagino. Tocca l'immagine per girarmi intorno.*
 
 <!-- fine riflessioni -->
